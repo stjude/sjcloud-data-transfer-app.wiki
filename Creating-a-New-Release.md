@@ -18,7 +18,11 @@ You should follow this SOP each time a new release is created. Before moving on,
 
 4. Wait until the CI finishes processing the `master` branch for both Windows and Unix. If it does not, triage.
 
-5. Create a new release on [the releases page](https://github.com/stjude/sjcloud-data-transfer-app/releases). You should look at all of the commits since the last version and fill in the description for the release with this skeleton. Note that specific pull requests and issues should be referred to here if applicable. See older release pages for examples.
+5. Locate the draft release that has been created by CI for the current version being cut on [the releases page](https://github.com/stjude/sjcloud-data-transfer-app/releases). 
+
+6. Remove all of the assets that have been uploaded previously, as none of these have been signed with developer certificates.
+
+7. Update the description for the draft release. You should look at all of the commits since the last version and fill in the description for the release with this skeleton. Note that specific pull requests and issues should be referred to here if applicable. See older release pages for examples.
 
    ```
    **New Features**
@@ -41,7 +45,7 @@ You should follow this SOP each time a new release is created. Before moving on,
    ```
 
 
-6. On a Mac **that has a St. Jude Developer certificate**, clone the master branch and build the repo for both Mac and Linux. *Note*: if you do not have a St. Jude Developer certificate, talk to the project manager to get one.
+8. On a Mac **that has a St. Jude Developer certificate**, clone the master branch and build the repo for both Mac and Linux. *Note*: if you do not have a St. Jude Developer certificate, talk to the project manager to get one.
 
    ```bash
    git clone -b master git@github.com:stjude/sjcloud-data-transfer-app.git --depth 1
@@ -51,9 +55,9 @@ You should follow this SOP each time a new release is created. Before moving on,
    yarn dist:build-linux
    ```
 
-7. Upload the assets under `dist/` to the draft release.
+9. Upload the assets under `dist/` to the draft release.
 
-8. On a Windows machine **with the St. Jude singing certificate**, clone the master branch and build the repo for Windows. *Note*: if you do not have the St. Jude Developer signing certificate, talk to the project manager.
+10. On a Windows machine **with the St. Jude singing certificate**, clone the master branch and build the repo for Windows. *Note*: if you do not have the St. Jude Developer signing certificate, talk to the project manager.
 
    ```bash
    git clone -b master git@github.com:stjude/sjcloud-data-transfer-app.git --depth 1
@@ -62,16 +66,24 @@ You should follow this SOP each time a new release is created. Before moving on,
    yarn dist:build-win
    ```
 
-9. Sign the Windows binary that was produced in `dist/` using `signtool.exe`. You can use [this guide](https://www.digicert.com/code-signing/signcode-signtool-command-line.htm).
+11. Sign the Windows binary that was produced in `dist/` using `signtool.exe`. You can use [this guide](https://www.digicert.com/code-signing/signcode-signtool-command-line.htm).
 
-10. Upload the assets under `dist/` to the draft release.
+12. Upload the assets under `dist/` to the draft release.
 
-11. Make the release public.
+13. Make the release public.
 
-12. Checkout the development branch, bump the repository by a minor number, and commit changes.
+14. **On the master branch**, update the `README.md` with the new version numbers in the table at the top.
+
+15. Merge the changes from `master` into `development` to ensure that we have a solid base to work on and that any outstanding bug-fix changes are pulled in.
 
    ```bash
    git checkout development
+   git merge master --no-ff
+   ```
+
+16. **On the development branch**, bump the repository by a minor number, and commit changes.
+
+   ```bash
    gulp bump:minor
    git push origin development
    ```
