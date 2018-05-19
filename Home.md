@@ -1,1 +1,3 @@
-Welcome to the sjcloud-data-transfer-app wiki!
+# Contents
+
+* https://github.com/stjude/sjcloud-data-transfer-app/wiki/Creating-a-New-Release
