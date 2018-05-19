@@ -50,7 +50,7 @@ You should follow this SOP each time a new release is created. Before moving on,
 9. On a Mac **that has a St. Jude Developer certificate**, clone the master branch and build the repo for both Mac and Linux. *Note*: if you do not have a St. Jude Developer certificate, talk to the project manager to get one.
 
    ```bash
-   git clone -b master git@github.com:stjude/sjcloud-data-transfer-app.git --depth 1
+   git clone -b master git@github.com:stjude/sjcloud-data-transfer-app.git
    cd sjcloud-data-transfer-app/
    yarn install
    yarn dist:build-mac
@@ -62,7 +62,7 @@ You should follow this SOP each time a new release is created. Before moving on,
 11. On a Windows machine **with the St. Jude singing certificate**, clone the master branch and build the repo for Windows. *Note*: if you do not have the St. Jude Developer signing certificate, talk to the project manager.
 
    ```bash
-   git clone -b master git@github.com:stjude/sjcloud-data-transfer-app.git --depth 1
+   git clone -b master git@github.com:stjude/sjcloud-data-transfer-app.git
    cd sjcloud-data-transfer-app/
    yarn install
    yarn dist:build-win
