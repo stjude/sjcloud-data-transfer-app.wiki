@@ -52,9 +52,10 @@ You should follow this SOP each time a new release is created. Before moving on,
    ```bash
    git clone -b master git@github.com:stjude/sjcloud-data-transfer-app.git
    cd sjcloud-data-transfer-app/
-   yarn install
-   yarn dist:build-mac
-   yarn dist:build-linux
+   npm install
+   gulp compile
+   npm run dist:build-mac
+   npm run dist:build-linux
    ```
 
 10. Upload the assets under `dist/` to the draft release.
@@ -64,8 +65,9 @@ You should follow this SOP each time a new release is created. Before moving on,
    ```bash
    git clone -b master git@github.com:stjude/sjcloud-data-transfer-app.git
    cd sjcloud-data-transfer-app/
-   yarn install
-   yarn dist:build-win
+   npm install
+   gulp compile
+   npm dist:build-win
    ```
 
 12. Sign the Windows binary that was produced in `dist/` using `signtool.exe`. You can use [this guide](https://www.digicert.com/code-signing/signcode-signtool-command-line.htm).
