@@ -67,7 +67,7 @@ You should follow this SOP each time a new release is created. Before moving on,
    cd sjcloud-data-transfer-app/
    npm install
    gulp compile
-   npm dist:build-win
+   npm run dist:build-win
    ```
 
 12. Sign the Windows binary that was produced in `dist/` using `signtool.exe`. You can use [this guide](https://www.digicert.com/code-signing/signcode-signtool-command-line.htm).
