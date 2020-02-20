@@ -70,7 +70,7 @@ You should follow this SOP each time a new release is created. Before moving on,
    npm run dist:build-win
    ```
 
-12. Sign the Windows binary that was produced in `dist/` using `signtool.exe`. You can use [this guide](https://www.digicert.com/code-signing/signcode-signtool-command-line.htm).
+12. Sign the Windows binary that was produced in `dist/` using `signtool.exe`. You can use [this guide](https://www.digicert.com/code-signing/signcode-signtool-command-line.htm). Run `signtool sign /tr http://timestamp.digicert.com /td sha256 /fd sha256 /a "c:\path\to\file.exe"` in Command Prompt with the key inserted. The password to the key can be found on the Secret Server.
 
 13. Upload the assets under `dist/` to the draft release.
 
