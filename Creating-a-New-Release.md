@@ -58,7 +58,7 @@ You should follow this SOP each time a new release is created. Before moving on,
    npm run dist:build-linux
    ```
 
-10. Upload the assets under `dist/` to the draft release.
+10. Upload the assets under `dist/` to the draft release. The .zip file is required for AutoUpdate.
 
 11. On a Windows machine **with the St. Jude singing certificate**, clone the master branch and build the repo for Windows. *Note*: if you do not have the St. Jude Developer signing certificate, talk to the project manager.
 
